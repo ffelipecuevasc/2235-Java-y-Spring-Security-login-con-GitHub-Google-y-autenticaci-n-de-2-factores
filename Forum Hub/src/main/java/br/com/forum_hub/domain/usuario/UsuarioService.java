@@ -6,6 +6,7 @@ import br.com.forum_hub.domain.perfil.PerfilRepository;
 import br.com.forum_hub.infra.email.EmailService;
 import br.com.forum_hub.infra.exception.ReglaDeNegocioException;
 import br.com.forum_hub.infra.seguridad.JerarquiaService;
+import br.com.forum_hub.infra.seguridad.totp.TotpService;
 import jakarta.transaction.Transactional;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -22,13 +23,15 @@ public class UsuarioService implements UserDetailsService {
     private final EmailService emailService;
     private final PerfilRepository perfilRepository;
     private final JerarquiaService jerarquiaService;
+    private final TotpService totpService;
 
-    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder, EmailService emailService, PerfilRepository perfilRepository, JerarquiaService jerarquiaService) {
+    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder, EmailService emailService, PerfilRepository perfilRepository, JerarquiaService jerarquiaService, TotpService totpService) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
         this.emailService = emailService;
         this.perfilRepository = perfilRepository;
         this.jerarquiaService = jerarquiaService;
+        this.totpService = totpService;
     }
 
     @Override
@@ -101,4 +104,20 @@ public class UsuarioService implements UserDetailsService {
         var usuario = usuarioRepository.findById(id).orElseThrow();
         usuario.reactivar();
     }
+
+    @Transactional
+    public String generarCodigoQr(Usuario logueado){
+        var secreto = totpService.generarSecreto();
+        logueado.setSecreto(secreto);
+        logueado.setA2FActiva(true);
+        usuarioRepository.save(logueado);
+        return totpService.generarCodigoQrUrl(logueado);
+    }
 }
+
+
+
+
+
+
+
