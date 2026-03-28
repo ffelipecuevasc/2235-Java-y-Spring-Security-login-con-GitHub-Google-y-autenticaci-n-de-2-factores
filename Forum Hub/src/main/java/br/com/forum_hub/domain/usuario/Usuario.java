@@ -36,11 +36,6 @@ public class Usuario implements UserDetails {
     private String token;
     private LocalDateTime expiracionToken;
     private Boolean activo;
-
-    // ATRIBUTOS PARA AUTENTICACIÓN DE 2 FACTORES
-    private String secreto;
-    private Boolean A2FActiva;
-
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "usuarios_perfiles",
                 joinColumns = @JoinColumn(name = "usuario_id"),
@@ -101,22 +96,6 @@ public class Usuario implements UserDetails {
 
     public String getToken() {
         return token;
-    }
-
-    public String getSecreto() {
-        return secreto;
-    }
-
-    public void setSecreto(String secreto) {
-        this.secreto = secreto;
-    }
-
-    public Boolean getA2FActiva() {
-        return A2FActiva;
-    }
-
-    public void setA2FActiva(Boolean a2FActiva) {
-        A2FActiva = a2FActiva;
     }
 
     public void verificar() {
