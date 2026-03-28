@@ -1,5 +1,6 @@
 package br.com.forum_hub.domain.autenticacion;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -9,8 +10,13 @@ import java.util.Map;
 
 @Service
 public class LoginGitHubService {
-    private final String clientSecret = "5b0e9ead5c32eb2f28dd26f3729097ed24e35740";
-    private final String clientId = "Iv23liQ3LTgmwBJK87s3";
+
+    @Value("${github.oauth.client.secret}")
+    private String clientSecret;
+
+    @Value("${github.oauth.client.id}")
+    private String clientId;
+
     private final String redirectUri = "http://localhost:8080/login/github/autorizado";
     private final RestClient restClient;
 
@@ -67,21 +73,3 @@ public class LoginGitHubService {
         return null;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

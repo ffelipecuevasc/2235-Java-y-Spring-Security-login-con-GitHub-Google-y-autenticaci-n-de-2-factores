@@ -58,15 +58,3 @@ public class LoginGitHubController {
         return ResponseEntity.ok(new DatosToken(tokenAcceso, refreshToken));
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
