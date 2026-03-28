@@ -32,6 +32,9 @@ public class ConfiguracionesSeguridad {
                         req -> {
                             req.requestMatchers("/login/**", "/actualizar-token", "/registrar", "/verificar-cuenta").permitAll();
 
+                            // Nueva Sentencia - Liberar el endpoint de verificación A2F
+                            req.requestMatchers(HttpMethod.POST, "/verificar-a2f").permitAll();
+
                             req.requestMatchers(HttpMethod.GET, "/cursos").permitAll();
                             req.requestMatchers(HttpMethod.GET, "/topicos/**").permitAll();
 

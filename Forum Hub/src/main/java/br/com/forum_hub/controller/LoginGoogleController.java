@@ -56,6 +56,6 @@ public class LoginGoogleController {
         var tokenAcceso = this.tokenService.generarToken(usuario);
         var refreshToken = this.tokenService.generarRefreshToken(usuario);
 
-        return ResponseEntity.ok(new DatosToken(tokenAcceso, refreshToken));
+        return ResponseEntity.ok(new DatosToken(tokenAcceso, refreshToken, false));
     }
 }

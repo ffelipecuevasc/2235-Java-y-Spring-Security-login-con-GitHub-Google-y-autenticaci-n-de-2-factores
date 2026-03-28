@@ -113,6 +113,24 @@ public class UsuarioService implements UserDetailsService {
         usuarioRepository.save(logueado);
         return totpService.generarCodigoQrUrl(logueado);
     }
+
+    @Transactional
+    public void activarA2F(String codigo, Usuario logueado) {
+        // Filtro 1 - Evitar doble activación
+        if(logueado.getA2FActiva() != null && logueado.getA2FActiva()){
+            throw new ReglaDeNegocioException("¡La autenticación de 2 factores ya está activada!");
+        }
+
+        // Filtro 2 - Verificar la matemática
+        boolean esValido = totpService.verificarCodigo(logueado.getSecreto(), codigo);
+        if(!esValido){
+            throw new ReglaDeNegocioException("¡El código ingresado no es válido, o ha expirado!");
+        }
+
+        // Filtro 3 - Guardamos el estado
+        logueado.setA2FActiva(true);
+        usuarioRepository.save(logueado);
+    }
 }
 
 
