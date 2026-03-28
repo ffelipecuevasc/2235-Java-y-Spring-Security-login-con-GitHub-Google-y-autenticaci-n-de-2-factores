@@ -78,4 +78,22 @@ public class UsuarioController {
         var usuario = usuarioService.agregarPerfil(id, datos);
         return ResponseEntity.ok(new DatosListadoUsuario(usuario));
     }
+
+    @PatchMapping("/configurar-a2f")
+    public ResponseEntity<String> configurarA2F(@AuthenticationPrincipal Usuario logueado){
+        var codigoQrUrl = usuarioService.generarCodigoQr(logueado);
+        return ResponseEntity.ok(codigoQrUrl);
+    }
+
+    @PatchMapping("/activar-a2f")
+    public ResponseEntity<Void> activarA2F(@RequestParam String codigo, @AuthenticationPrincipal Usuario logueado){
+        usuarioService.activarA2F(codigo, logueado);
+        return ResponseEntity.noContent().build();
+    }
+
 }
+
+
+
+
+
